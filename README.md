@@ -6,6 +6,9 @@
 ![Pinecone](https://img.shields.io/badge/Pinecone-Serverless-000000)
 ![FastEmbed](https://img.shields.io/badge/FastEmbed-ONNX_~67MB-0ea5e9)
 ![Render](https://img.shields.io/badge/Deploy-Render_Ready-46E3B7?logo=render&logoColor=white)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Pulmo--AI-0ea5e9?logo=render&logoColor=white)](https://medical-chatbot-0j1m.onrender.com/)
+
+> **Live App:** [https://medical-chatbot-0j1m.onrender.com/](https://medical-chatbot-0j1m.onrender.com/) *(Render free-tier instances may take ~30–50s to wake on the first request after inactivity.)*
 
 **Pulmo-AI** is a production-ready **Retrieval-Augmented Generation (RAG)** medical knowledge assistant built with **Flask**, **LangChain**, **FastEmbed (`BAAI/bge-small-en-v1.5`)**, **Pinecone Serverless**, and **OpenRouter**. Designed to run comfortably within a **512 MB RAM** cloud tier (via lightweight ONNX embeddings instead of PyTorch), it delivers grounded, cited answers across clinical, diagnostic, CT/pulmonary, and general medical literature queries.
 
@@ -122,6 +125,8 @@ Evaluated end-to-end across **30 diverse medical queries** grounded in the 637-p
 ---
 
 ## Cloud Deployment (Render)
+
+**Live Deployment:** [https://medical-chatbot-0j1m.onrender.com/](https://medical-chatbot-0j1m.onrender.com/)
 
 This repository includes a pre-configured [`render.yaml`](render.yaml) Blueprint and [`Procfile`](Procfile):
 
