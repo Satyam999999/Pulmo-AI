@@ -1,4 +1,4 @@
-# MedPulse AI (MediCare) — Domain-Specialized Medical RAG Chatbot
+# Pulmo-AI — Domain-Specialized Medical RAG Chatbot
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-3.0.3-000000?logo=flask&logoColor=white)
@@ -7,7 +7,7 @@
 ![FastEmbed](https://img.shields.io/badge/FastEmbed-ONNX_~67MB-0ea5e9)
 ![Render](https://img.shields.io/badge/Deploy-Render_Ready-46E3B7?logo=render&logoColor=white)
 
-**MedPulse AI (`MediCare`)** is a production-ready **Retrieval-Augmented Generation (RAG)** medical knowledge assistant built with **Flask**, **LangChain**, **FastEmbed (`BAAI/bge-small-en-v1.5`)**, **Pinecone Serverless**, and **OpenRouter**. Designed to run comfortably within a **512 MB RAM** cloud tier (via lightweight ONNX embeddings instead of PyTorch), it delivers grounded, cited answers across clinical, diagnostic, CT/pulmonary, and general medical literature queries.
+**Pulmo-AI** is a production-ready **Retrieval-Augmented Generation (RAG)** medical knowledge assistant built with **Flask**, **LangChain**, **FastEmbed (`BAAI/bge-small-en-v1.5`)**, **Pinecone Serverless**, and **OpenRouter**. Designed to run comfortably within a **512 MB RAM** cloud tier (via lightweight ONNX embeddings instead of PyTorch), it delivers grounded, cited answers across clinical, diagnostic, CT/pulmonary, and general medical literature queries.
 
 ---
 
@@ -79,8 +79,8 @@ Evaluated end-to-end across **30 diverse medical queries** grounded in the 637-p
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/Satyam999999/MediCare.git
-   cd MediCare
+   git clone https://github.com/Satyam999999/Pulmo-AI.git
+   cd Pulmo-AI
    ```
 
 2. **Create and activate a virtual environment:**
@@ -126,7 +126,7 @@ Evaluated end-to-end across **30 diverse medical queries** grounded in the 637-p
 This repository includes a pre-configured [`render.yaml`](render.yaml) Blueprint and [`Procfile`](Procfile):
 
 1. Go to [dashboard.render.com](https://dashboard.render.com/) → **New +** → **Blueprint**.
-2. Connect **`Satyam999999/MediCare`**.
+2. Connect **`Satyam999999/Pulmo-AI`**.
 3. Provide **`PINECONE_API_KEY`** and **`OPENROUTER_API_KEY`** when prompted (`SECRET_KEY` is auto-generated).
 4. Click **Apply** to build and launch (`gunicorn app:app --timeout 120 --workers 1`).
 
@@ -134,7 +134,7 @@ This repository includes a pre-configured [`render.yaml`](render.yaml) Blueprint
 
 ## Project Structure
 ```text
-MediCare/
+Pulmo-AI/
 ├── app.py                  # Flask server, routes (/ and /ask), history formatting
 ├── store_index.py          # PDF ingestion, RecursiveCharacterTextSplitter, Pinecone upsert
 ├── src/
@@ -157,7 +157,7 @@ MediCare/
 ---
 
 ## Medical Disclaimer
-MedPulse AI provides information synthesized from medical literature for educational and informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment.
+Pulmo-AI provides information synthesized from medical literature for educational and informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment.
 
 ## License
 MIT License
