@@ -61,6 +61,26 @@
                 </div>
             </nav>
 
+            <div class="api-key-section">
+                <div class="api-key-header">
+                    <label for="groq-api-key"><i class="fas fa-key"></i> Groq API Key</label>
+                    <span id="groq-key-status" class="api-key-status">Default</span>
+                </div>
+                <div class="api-key-input-wrap">
+                    <input type="password" id="groq-api-key" placeholder="gsk_... (optional)"
+                        autocomplete="off" spellcheck="false">
+                    <button type="button" id="toggle-groq-key" class="api-key-action-btn"
+                        onclick="chatApp.toggleGroqKeyVisibility()" title="Show/Hide Key">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button type="button" id="clear-groq-key" class="api-key-action-btn hidden"
+                        onclick="chatApp.clearGroqKey()" title="Clear Key (Use Default)">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <p class="api-key-hint">Leave blank to use the default model.</p>
+            </div>
+
             <div class="sidebar-footer">
                 <div class="user-profile">
                     <img src="https://ui-avatars.com/api/?name=Medical+User&background=0ea5e9&color=fff&bold=true" alt="User" id="user-avatar-img">
@@ -86,7 +106,7 @@
                 <div class="header-right">
                     <div class="model-badge">
                         <span class="status-dot"></span>
-                        Nemotron AI
+                        <span id="model-badge-text" data-default="{{ default_model | default('Groq (Default)') }}">{{ default_model | default('Groq (Default)') }}</span>
                     </div>
                 </div>
             </header>

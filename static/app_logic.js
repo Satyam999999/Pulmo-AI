@@ -22,11 +22,23 @@ class MedPulseApp {
         this.chatViewport = document.getElementById('chat-viewport');
         this.sidebar = document.getElementById('main-sidebar');
         this.overlay = document.getElementById('sidebar-overlay');
+        this.groqKeyInput = document.getElementById('groq-api-key');
+        this.groqKeyStatus = document.getElementById('groq-key-status');
+        this.clearGroqKeyBtn = document.getElementById('clear-groq-key');
+        this.toggleGroqKeyBtn = document.getElementById('toggle-groq-key');
+        this.modelBadgeText = document.getElementById('model-badge-text');
         
         // Event Listeners
         this.input.addEventListener('input', () => this.handleInput());
         this.input.addEventListener('keydown', (e) => this.handleKeydown(e));
         this.sendBtn.addEventListener('click', () => this.sendMessage());
+
+        if (this.groqKeyInput) {
+            const savedKey = localStorage.getItem('pulmo_groq_api_key') || '';
+            this.groqKeyInput.value = savedKey;
+            this.updateGroqKeyUI();
+            this.groqKeyInput.addEventListener('input', () => this.handleGroqKeyChange());
+        }
         
         document.getElementById('open-sidebar').addEventListener('click', () => this.toggleSidebar(true));
         document.getElementById('close-sidebar').addEventListener('click', () => this.toggleSidebar(false));
@@ -97,10 +109,15 @@ class MedPulseApp {
         }));
 
         try {
+            const groqApiKey = this.getGroqApiKey();
             const response = await fetch('/ask', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ query: query, history: history })
+                body: JSON.stringify({
+                    query: query,
+                    history: history,
+                    groq_api_key: groqApiKey
+                })
             });
 
             const data = await response.json();
@@ -258,6 +275,53 @@ class MedPulseApp {
 
     filterChats(query) {
         this.renderHistory(query);
+    }
+
+    // --- API Key Management ---
+
+    getGroqApiKey() {
+        return this.groqKeyInput ? this.groqKeyInput.value.trim() : '';
+    }
+
+    handleGroqKeyChange() {
+        const key = this.getGroqApiKey();
+        if (key) {
+            localStorage.setItem('pulmo_groq_api_key', key);
+        } else {
+            localStorage.removeItem('pulmo_groq_api_key');
+        }
+        this.updateGroqKeyUI();
+    }
+
+    updateGroqKeyUI() {
+        const hasKey = this.getGroqApiKey().length > 0;
+        if (this.groqKeyStatus) {
+            this.groqKeyStatus.textContent = hasKey ? 'Groq Active' : 'Default';
+            this.groqKeyStatus.classList.toggle('active', hasKey);
+        }
+        if (this.clearGroqKeyBtn) {
+            this.clearGroqKeyBtn.classList.toggle('hidden', !hasKey);
+        }
+        if (this.modelBadgeText) {
+            const defaultLabel = this.modelBadgeText.dataset.default || 'Default';
+            this.modelBadgeText.textContent = hasKey ? 'Groq (Custom)' : defaultLabel;
+        }
+    }
+
+    toggleGroqKeyVisibility() {
+        if (!this.groqKeyInput || !this.toggleGroqKeyBtn) return;
+        const isHidden = this.groqKeyInput.type === 'password';
+        this.groqKeyInput.type = isHidden ? 'text' : 'password';
+        const icon = this.toggleGroqKeyBtn.querySelector('i');
+        if (icon) {
+            icon.className = isHidden ? 'fas fa-eye-slash' : 'fas fa-eye';
+        }
+    }
+
+    clearGroqKey() {
+        if (!this.groqKeyInput) return;
+        this.groqKeyInput.value = '';
+        this.handleGroqKeyChange();
     }
 
     // --- UI Helpers ---

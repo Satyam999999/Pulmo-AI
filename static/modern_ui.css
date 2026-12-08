@@ -184,6 +184,87 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
 .item-actions { opacity: 0; font-size: 12px; color: var(--text3); transition: opacity 0.2s; }
 .history-item:hover .item-actions { opacity: 1; }
 
+/* Optional Groq API Key */
+.api-key-section {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+}
+.api-key-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.api-key-header label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.api-key-header label i { color: var(--accent); font-size: 11px; }
+.api-key-status {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.05);
+  color: var(--text3);
+}
+[data-theme="dark"] .api-key-status { background: rgba(255,255,255,0.06); }
+.api-key-status.active {
+  background: var(--user-bg);
+  color: var(--accent);
+  border: 1px solid var(--user-border);
+}
+.api-key-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,0,0,0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 8px;
+  transition: border-color 0.2s, background 0.2s;
+}
+[data-theme="dark"] .api-key-input-wrap { background: rgba(255,255,255,0.03); }
+.api-key-input-wrap:focus-within {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.api-key-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 12.5px;
+  font-family: var(--font-body);
+}
+.api-key-input-wrap input::placeholder { color: var(--text3); }
+.api-key-action-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--text3);
+  cursor: pointer;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  flex-shrink: 0;
+  transition: color 0.2s, background 0.2s;
+}
+.api-key-action-btn:hover { color: var(--text); background: var(--surface-hover); }
+.api-key-hint {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text3);
+}
+
 /* Footer */
 .sidebar-footer {
   padding: 16px 20px;

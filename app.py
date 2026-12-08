@@ -17,6 +17,7 @@ from src.helper import (
     download_embeddings,
     setup_pinecone,
     load_llm,
+    load_groq_llm,
     create_rag_chain
 )
 
@@ -50,16 +51,18 @@ print("✅ Medical AI System Ready.\n")
 @app.route("/", methods=["GET"])
 def home():
     """Render chat UI"""
-    return render_template("index.html")
+    default_model = "Groq (Default)" if (os.getenv("GROQ_API_KEY") or "").strip() else "Nemotron AI"
+    return render_template("index.html", default_model=default_model)
 
 
 @app.route("/ask", methods=["POST"])
 def ask():
     """Handle chat query from frontend"""
     try:
-        data = request.get_json()
+        data = request.get_json(silent=True) or {}
         user_query = data.get("query", "").strip()
         history = data.get("history", [])  # list of {role, content} dicts
+        groq_api_key = (data.get("groq_api_key") or "").strip()
 
         if not user_query:
             return jsonify({"answer": "Please enter a valid query."}), 400
@@ -70,14 +73,21 @@ def ask():
             role_label = "User" if turn["role"] == "user" else "Assistant"
             history_text += f"{role_label}: {turn['content']}\n"
 
-        # Invoke RAG chain with history context
-        response = rag_chain.invoke({
+        # Use user-supplied Groq key if provided; otherwise fall back to default LLM
+        invoke_payload = {
             "input": user_query,
             "chat_history": history_text.strip()
-        })
+        }
+        if groq_api_key:
+            invoke_payload["llm"] = load_groq_llm(groq_api_key)
+
+        response = rag_chain.invoke(invoke_payload)
         answer = response.get("answer", "No response generated.")
 
-        return jsonify({"answer": answer})
+        return jsonify({
+            "answer": answer,
+            "provider": "Groq" if groq_api_key else "Default"
+        })
 
     except Exception as e:
         # Print full traceback so it appears in Render logs

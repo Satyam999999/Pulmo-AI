@@ -86,6 +86,10 @@ def setup_pinecone(index_name, embedding):
 
 
 def load_llm():
+    groq_key = (os.getenv("GROQ_API_KEY") or "").strip()
+    if groq_key:
+        return load_groq_llm(groq_key)
+
     model_name = os.getenv("OPENROUTER_MODEL", "nvidia/nemotron-3.5-lightning:free")
     llm = ChatOpenAI(
         model=model_name,
@@ -98,6 +102,21 @@ def load_llm():
         extra_body={"reasoning": {"enabled": False}},
     )
     return llm
+
+
+def load_groq_llm(api_key: str):
+    """Create a Groq-backed ChatOpenAI client using a user-supplied Groq API key."""
+    model_name = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+    return ChatOpenAI(
+        model=model_name,
+        openai_api_key=api_key,
+        openai_api_base="https://api.groq.com/openai/v1",
+        temperature=0.4,
+        max_tokens=1024,
+        max_retries=1,
+        request_timeout=45,
+        extra_body={"reasoning_effort": "low"},
+    )
 
 # -------------------------------
 # 6. Create RAG Chain (specialized for CT / pulmonary nodules)
@@ -194,13 +213,14 @@ def create_rag_chain(vector_store, llm):
         docs = retrieve_with_rerank(vector_store, query, k=3, fetch_k=10)
         context_str = format_docs(docs)
 
-        # Build and invoke the prompt → LLM
+        # Build and invoke the prompt → LLM (allow per-request LLM override)
         filled_prompt = prompt.format(
             input=query,
             context=context_str,
             chat_history=chat_history
         )
-        result = llm.invoke(filled_prompt)
+        active_llm = inputs.get("llm") or llm
+        result = active_llm.invoke(filled_prompt)
 
         # result is an AIMessage; extract text
         answer = result.content if hasattr(result, "content") else str(result)
